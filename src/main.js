@@ -50,11 +50,21 @@ addEventListener('scroll', placeChat, { passive: true });
 wide.addEventListener('change', placeChat);
 placeChat();
 
+/* ---------- fetch a section's pictures before it is reached ----------
+   The browser's own lazy loading starts late for pictures that are clipped or in a closed tab,
+   so the download is started here, about a screen and a half early. */
+const ahead = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  $$('img[loading="lazy"]', e.target).forEach((img) => { img.loading = 'eager'; });
+  ahead.unobserve(e.target);
+}), { rootMargin: '1500px 0px' });
+$$('main > section').forEach((el) => ahead.observe(el));
+
 /* ---------- pictures rise from the ground line ---------- */
 if (!calm) {
   root.classList.add('is-moving');
   $$('.posts .rise, .street .rise, .inside .rise').forEach((el, i) => el.style.setProperty('--i', i % 4));
-  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
   $$('.rise').forEach((el) => seen.observe(el));
 }
 
