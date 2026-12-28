@@ -1,189 +1,105 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-const root = document.documentElement;
+import { splash } from './splash.js';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wide = matchMedia('(min-width: 60.01rem)');
+const roomy = matchMedia('(min-width: 60.01rem) and (min-height: 38rem)'); // the booking card sits in the hero
 
-/* ---------- opening: resolves as the CDG curtain starts to lift; any scroll, tap or key skips it ---------- */
-const opened = new Promise((done) => {
-  const curtain = $('.intro');
-  const run = root.classList.contains('has-intro') && curtain.getAnimations()[0];
-  if (!run) { curtain.remove(); done(); return; }
-  const { delay } = run.effect.getTiming();
-  const kinds = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
-  const skip = () => { root.classList.add('skip-intro'); end(); };
-  const end = () => { kinds.forEach((k) => removeEventListener(k, skip)); done(); };
-  kinds.forEach((k) => addEventListener(k, skip, { passive: true }));
-  if (run.currentTime >= delay) end();
-  curtain.addEventListener('animationstart', (e) => { if (e.target === curtain) end(); });
-  curtain.addEventListener('animationend', (e) => { if (e.target === curtain) { end(); curtain.remove(); root.classList.remove('has-intro', 'skip-intro'); } });
-});
-
-/* ---------- the bar takes the tone of the section under it ---------- */
-const bar = $('.bar');
-const tones = $$('[data-tone]').filter((el) => el !== bar);
-const links = $$('.bar__links a');
-let toneWatch;
-const watchTone = () => {
-  toneWatch?.disconnect();
-  toneWatch = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    bar.dataset.tone = e.target.dataset.tone;
-    links.forEach((a) => (a.hash === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  }), { rootMargin: `-36px 0px -${Math.max(0, innerHeight - 38)}px 0px` });
-  tones.forEach((el) => toneWatch.observe(el));
+/* ---------- the menu marks the section under the bar ---------- */
+const places = $$('[data-nav]');
+const links = $$('.bar__links a, .menu > a:not(.bar__go)');
+const markPlace = () => {
+  const line = $('.bar').offsetHeight + 40; // a little under the bar, so a jump lands inside the section
+  const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2; // the last section can be too short to reach the line
+  const now = end ? places.at(-1) : places.findLast((el) => el.getBoundingClientRect().top <= line);
+  links.forEach((a) => (a.hash === `#${now?.dataset.nav}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 };
-watchTone();
-addEventListener('resize', watchTone);
+const clearBar = () => $('.bar').classList.toggle('is-clear', scrollY < 24); // clear over the hero photograph, solid below it
+addEventListener('scroll', clearBar, { passive: true });
+clearBar();
+addEventListener('scroll', markPlace, { passive: true });
+addEventListener('resize', markPlace);
+markPlace();
 $$('.menu a').forEach((a) => a.addEventListener('click', () => $('.menu').hidePopover()));
+
+/* ---------- photographs in the hero and the closing panel: each fades to the next every two seconds ---------- */
+const sliders = $$('[data-slides]').map((box) => ({ box, shots: $$('.shot', box), at: 0, near: false }));
+let stopped = calm;
+const loadShots = ({ shots }) => shots.forEach((el) => { if (el.dataset.src) { if (el.dataset.srcset) el.srcset = el.dataset.srcset; el.src = el.dataset.src; delete el.dataset.src; } });
+const next = () => {
+  if (stopped || document.hidden) return;
+  sliders.filter((s) => s.near).forEach((s) => {
+    const n = (s.at + 1) % s.shots.length;
+    if (!s.shots[n].complete || !s.shots[n].naturalWidth) return; // wait until the next photo has loaded
+    s.shots.forEach((el) => el.classList.remove('is-prev'));
+    s.shots[s.at].classList.replace('is-on', 'is-prev');
+    s.shots[n].classList.add('is-on');
+    s.at = n;
+  });
+};
+const setPause = () => {
+  document.documentElement.classList.toggle('shots-off', stopped);
+  $$('.pause').forEach((b) => b.setAttribute('aria-label', stopped ? 'Play the photos' : 'Pause the photos'));
+};
+$$('.pause').forEach((b) => b.addEventListener('click', () => { stopped = !stopped; setPause(); if (!stopped) sliders.filter((s) => s.near).forEach(loadShots); }));
+setPause();
+// photos load and change only while their slideshow is close to the screen; with animation turned off, only the first one loads
+const watchShots = () => sliders.forEach((s) => new IntersectionObserver(([e]) => {
+  s.near = e.isIntersecting;
+  if (s.near) loadShots(stopped ? { shots: s.shots.slice(0, 1) } : s);
+}, { rootMargin: '300px' }).observe(s.box));
+if (document.readyState === 'complete') watchShots(); else addEventListener('load', watchShots);
+
+/* ---------- opening screen: the logo, then its sun falls and splashes the page open (splash.js) ---------- */
+const loader = $('.loader');
+const begin = () => { if (!loader.isConnected) return; loader.remove(); setInterval(next, 2000); };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+if (calm) begin();
+else {
+  const first = sliders[0].shots[0].decode().catch(() => {});
+  Promise.all([wait(1050), Promise.race([first, wait(2200)])]).then(() => splash(loader, () => loader.classList.add('is-open'))).then(begin);
+  setTimeout(begin, 6500); // never let it hold the page back
+}
+const layer = $('.hero__photos');
+if (!calm) addEventListener('scroll', () => { if (scrollY < innerHeight * 1.5) layer.style.transform = `translateY(${scrollY * 0.12}px)`; }, { passive: true });
 
 /* ---------- WhatsApp button: steps aside where the same link is already on screen ---------- */
 const chat = $('.wa-float');
 let atEnd = false;
-const placeChat = () => chat.classList.toggle('is-away', atEnd || (!wide.matches && scrollY < innerHeight * 0.4));
+const placeChat = () => chat.classList.toggle('is-away', atEnd || scrollY < innerHeight * 0.4);
 new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; placeChat(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('.end'));
 addEventListener('scroll', placeChat, { passive: true });
-wide.addEventListener('change', placeChat);
 placeChat();
 
-/* ---------- fetch a section's pictures before it is reached ----------
-   The browser's own lazy loading starts late for pictures that are clipped or in a closed tab,
-   so the download is started here, about a screen and a half early. */
-const ahead = new IntersectionObserver((es) => es.forEach((e) => {
-  if (!e.isIntersecting) return;
-  $$('img[loading="lazy"]', e.target).forEach((img) => { img.loading = 'eager'; });
-  ahead.unobserve(e.target);
-}), { rootMargin: '1500px 0px' });
-$$('main > section').forEach((el) => ahead.observe(el));
-
-/* ---------- pictures rise from the ground line ---------- */
-if (!calm) {
-  root.classList.add('is-moving');
-  $$('.posts .rise, .street .rise, .inside .rise').forEach((el, i) => el.style.setProperty('--i', i % 4));
-  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
-  $$('.rise').forEach((el) => seen.observe(el));
-}
-
-/* ---------- the farmhouse ---------- */
-const STEPS = [['intro', 0.13, 0.23], ['ground', 0.23, 0.35], ['frame', 0.35, 0.5], ['walls', 0.5, 0.645], ['openings', 0.645, 0.785], ['roof', 0.785, 1.01]];
-const lerp = (a, b, t) => a + (b - a) * t;
-
-async function raise() {
-  const { createHouse } = await import('./house.js');
-  const canvas = $('#house'), model = $('.stage__model'), build = $('.build'), hero = $('.hero');
-  const house = createHouse(canvas);
-  const { view } = house;
-  root.classList.add('has-model');
-
-  // where the house sits: under the headline first, then beside the step text
-  let p = 0;
-  const frame = () => {
-    const k = gsap.utils.clamp(0, 1, (p - 0.02) / 0.12), e = k * k * (3 - 2 * k);
-    if (wide.matches) {
-      const c = Math.min(1, 1440 / innerWidth); // stay inside the page container on very wide screens
-      view.fw = lerp(0.68, 0.51, e) * c; view.fh = lerp(0.6, 0.8, e);
-      view.sx = lerp(0.125, 0.055, e) * c; view.sy = lerp(0.2, -0.01, e);
-    } else {
-      view.fw = 0.84; view.fh = lerp(0.4, 0.5, e); view.sx = 0; view.sy = lerp(0.06, -0.1, e);
-    }
-    view.az = lerp(0.56, 0.56 + 1.0 * gsap.utils.clamp(0, 1, (p - 0.1) / 0.68) - 1.0 * gsap.utils.clamp(0, 1, (p - 0.78) / 0.2), 1);
-    view.el = lerp(0.24, 0.5, gsap.utils.clamp(0, 1, (p - 0.04) / 0.2)) - 0.24 * gsap.utils.clamp(0, 1, (p - 0.8) / 0.18);
-    house.touch();
-  };
-  const fit = () => { house.resize(); frame(); };
-  new ResizeObserver(fit).observe(model);
-  fit();
-
-  // draw only while the stage is on screen and something changed
-  let near = true;
-  new IntersectionObserver(([e]) => { near = e.isIntersecting; }).observe(build);
-  gsap.ticker.add(() => { if (near) house.render(); });
-
-  // turn it: a button, or drag
-  const turnTo = (d) => gsap.to(view, { turn: `+=${d}`, duration: calm ? 0 : 1.1, ease: 'power3.inOut', onUpdate: house.touch, overwrite: true });
-  $('[data-turn]').addEventListener('click', () => turnTo(Math.PI / 2));
-  let held = null;
-  model.addEventListener('pointerdown', (e) => { if (e.button) return; held = { x: e.clientX, turn: view.turn }; gsap.killTweensOf(view); model.setPointerCapture(e.pointerId); model.classList.add('is-held'); });
-  model.addEventListener('pointermove', (e) => { if (!held) return; view.turn = held.turn - (e.clientX - held.x) * 0.006; house.touch(); });
-  ['pointerup', 'pointercancel'].forEach((t) => model.addEventListener(t, () => { held = null; model.classList.remove('is-held'); }));
-
-  if (calm) { house.layers.forEach((l) => house.setLift(l, 0)); return; }
-
-  // first sight: the parts arrive in building order
-  const up = { ground: 1, frame: 1, walls: 1, openings: 1, roof: 1 };
-  let landed = false;
-  const settle = () => { landed = true; house.scrub(p); root.dataset.landed = ''; };
-  const intro = gsap.timeline({ paused: true, onUpdate: () => { if (!landed) house.layers.forEach((l) => house.setLift(l, up[l])); }, onComplete: settle });
-  house.layers.forEach((l, i) => intro.to(up, { [l]: 0, duration: 1.15, ease: 'power2.inOut' }, i * 0.36));
-  intro.fromTo(view, { turn: -0.5 }, { turn: 0, duration: 2.6, ease: 'power3.out', onUpdate: house.touch }, 0);
-  opened.then(() => intro.delay(0.15).play());
-
-  const steps = $$('.step'), layerNav = $('.layers'), layerBtns = $$('[data-go]'), turnBtn = $('[data-turn]');
-  const show = () => {
-    hero.style.opacity = String(1 - gsap.utils.clamp(0, 1, (p - 0.015) / 0.06));
-    hero.style.transform = `translateY(${-p * 420}px)`;
-    hero.inert = p > 0.07;
-    hero.style.visibility = p > 0.08 ? 'hidden' : 'visible';
-    const now = STEPS.findIndex(([, a, b]) => p >= a && p < b);
-    steps.forEach((s, i) => s.classList.toggle('is-on', i === now));
-    layerNav.classList.toggle('is-on', p > 0.13);
-    layerBtns.forEach((b) => { const i = STEPS.findIndex(([n]) => n === b.dataset.go); b.classList.toggle('is-built', now >= i); if (i === now) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    turnBtn.hidden = false;
-  };
-  const drive = { p: 0 };
-  gsap.to(drive, {
-    p: 1, ease: 'none',
-    scrollTrigger: { trigger: build, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
-    onUpdate() {
-      p = drive.p;
-      if (!landed && p > 0.015) { intro.progress(1); }
-      if (landed) house.scrub(p);
-      frame(); show();
-    },
-  });
-  show();
-  const goTo = (name, extra = 0.6) => {
-    const [, a, b] = STEPS.find(([n]) => n === name);
-    const y = build.offsetTop + (build.offsetHeight - innerHeight) * Math.min(1, lerp(a, b, extra));
-    scrollTo({ top: y, behavior: 'smooth' });
-  };
-  layerBtns.forEach((b) => b.addEventListener('click', () => goTo(b.dataset.go, 0.85)));
-  $$('a[href="#prefab"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goTo('intro', 0.4); }));
-  ScrollTrigger.refresh();
-}
-if (!calm) {
-  const head = gsap.from('.hero .line > span', { yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.09, paused: true, immediateRender: true });
-  opened.then(() => gsap.delayedCall(0.25, () => head.play()));
-}
-raise().catch((err) => {
-  // no WebGL: the still page stands, with the render in the model's place
-  console.warn('3D model unavailable, showing the render instead.', err);
-  root.classList.remove('is-live', 'has-model');
-  const img = Object.assign(new Image(662, 356), { src: './img/farm-colour.webp', alt: 'The modular farmhouse, a white house with a blue-grey sheet roof', className: 'still' });
-  $('.stage__model').replaceWith(img);
+/* ---------- booking: the form is written out as a WhatsApp message, with email as the way round ---------- */
+const book = $('.book'), note = $('.book__note');
+// every "Book a consultation" button leads to this form: the card in the hero, or the full sheet on small screens
+$$('[data-book]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (!roomy.matches) return book.showPopover();
+  scrollTo({ top: 0 });
+  book.elements.name.focus({ preventScroll: true });
+}));
+roomy.addEventListener('change', () => { if (book.matches(':popover-open')) book.hidePopover(); });
+book.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = Object.fromEntries([...new FormData(book)].map(([k, x]) => [k, x.trim()]));
+  const text = ['Hello Sonu, I would like to book a consultation.', '', ...[['Name', v.name], ['Company', v.company], ['Mobile', v.phone], ['Email', v.email], ['Location', v.place], ['Space', v.type], ['Budget', v.budget], ['Area', v.area]].filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`)].join('\n');
+  open(`${book.action}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  const mail = Object.assign(document.createElement('a'), { href: `mailto:skumar5994@gmail.com?subject=${encodeURIComponent('Consultation booking')}&body=${encodeURIComponent(text.replaceAll('\n', '\r\n'))}`, textContent: 'Email the details instead' });
+  note.replaceChildren('Press send in WhatsApp to finish booking. Did it not open? ', mail, '.');
 });
 
-/* ---------- drawing scale: going deeper zooms in, coming back zooms out ---------- */
+/* ---------- drawing tabs ---------- */
 $$('[data-tabs]').forEach((box) => {
   const tabs = $$('[role="tab"]', box), panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
   let at = 0;
   panels.forEach((q, i) => { q.hidden = i !== 0; });
   const open = (i, focus) => {
     if (i === at) return;
-    const deeper = i > at;
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-    panels.forEach((q, k) => { q.hidden = k !== i; $$('.rise', q).forEach((r) => r.classList.add('is-in')); });
-    if (!calm) {
-      gsap.fromTo($('.panel__draw img', panels[i]), { scale: deeper ? 0.55 : 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.75, ease: 'power3.out', clearProps: 'all' });
-      gsap.fromTo($('.panel__side', panels[i]).children, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, delay: 0.1, ease: 'power2.out', clearProps: 'all' });
-    }
+    panels.forEach((q, k) => { q.hidden = k !== i; });
     at = i;
     if (focus) tabs[i].focus();
-    ScrollTrigger.refresh();
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => open(i));
@@ -215,7 +131,6 @@ const showPic = (i) => {
   const a = set[idx], im = $('img', a);
   pic.src = a.href; pic.alt = im.alt; cap.textContent = im.alt;
   viewer.classList.toggle('is-sheet', !!a.closest('.sheet'));
-  if (!calm) gsap.fromTo(pic, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out' });
 };
 $$('.zoom').forEach((a) => a.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
