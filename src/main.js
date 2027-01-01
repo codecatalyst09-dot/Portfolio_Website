@@ -82,13 +82,9 @@ else {
   Promise.all([wait(1050), Promise.race([first, wait(2200)])]).then(() => splash(loader, () => loader.classList.add('is-open'))).then(begin);
   setTimeout(begin, 6500); // never let it hold the page back
 }
-/* ---------- WhatsApp button: stays off the front page's first view, and steps aside at the end where the same link is on screen ---------- */
+/* ---------- WhatsApp button: on every page from the start, and steps aside at the end where the contact details are on screen ---------- */
 const chat = $('.wa-float');
-let atEnd = false;
-const placeChat = () => chat.classList.toggle('is-away', atEnd || (!!$('.hero') && scrollY < innerHeight * 0.4));
-new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; placeChat(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('.end'));
-addEventListener('scroll', placeChat, { passive: true });
-placeChat();
+new IntersectionObserver(([e]) => chat.classList.toggle('is-away', e.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe($('.end'));
 
 /* ---------- copy the address ---------- */
 $$('[data-copy]').forEach((b) => {

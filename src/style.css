@@ -210,7 +210,7 @@ html:has(.book:popover-open) { overflow: hidden; }
   .hero__frame::after { background: linear-gradient(rgb(13 40 22 / 0.5), rgb(13 40 22 / 0.68) 45%, rgb(13 40 22 / 0.68)); } /* the words cross the whole width here */
   .hero__text { padding-block: var(--space-xl); }
 }
-@media (max-width: 40rem) { .hero__acts .btn { flex: 1 1 auto; padding-inline: var(--space-md); } .hero__marks { justify-content: space-between; } .hero__marks li { padding-inline: var(--space-xs); font-size: 0.6875rem; } .hero__marks li:first-child { padding-left: 0; } .hero__marks li:last-child { padding-right: 0; } }
+@media (max-width: 40rem) { .hero__text { padding-block: var(--space-lg) calc(52px + 2 * var(--space-lg)); } /* clear of the WhatsApp button */ .hero__acts .btn { flex: 1 1 auto; padding-inline: var(--space-md); } .hero__marks { justify-content: space-between; } .hero__marks li { padding-inline: var(--space-xs); font-size: 0.6875rem; } .hero__marks li:first-child { padding-left: 0; } .hero__marks li:last-child { padding-right: 0; } }
 
 /* pictures */
 .pic { position: relative; }
