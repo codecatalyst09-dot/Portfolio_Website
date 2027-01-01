@@ -10,6 +10,7 @@
 <meta property="og:title" content="Conceptual Design Group (CDG), Sonu Kumar, architect in Delhi">
 <meta property="og:description" content="Homes, group housing, prefab houses and defence buildings, from site plan to window joint.">
 <meta property="og:image" content="https://cdg-self.vercel.app/img/og.jpg">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preload" href="./fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,14 +26,14 @@
 <header class="bar is-top">
   <a class="brand" href="#top" aria-label="CDG, Conceptual Design Group, back to top"><span class="brand__mark"><svg class="brand__house" viewBox="326 186 462 418" aria-hidden="true"><use href="#cdg-mark" x="326" y="186" width="462" height="418"/></svg><svg class="brand__sun" viewBox="326 186 462 418" aria-hidden="true"><use href="#cdg-mark" x="326" y="186" width="462" height="418"/></svg></span><svg class="brand__letters" viewBox="232 648 606 204" aria-hidden="true"><use href="#cdg-letters" x="232" y="648" width="606" height="204"/></svg><span class="brand__name">Conceptual<br>Design Group</span></a>
   <nav class="bar__links" aria-label="Main">
-    <a href="#top">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="./about.html">About</a><a href="./research.html">Research</a><a href="#contact">Contact</a>
+    <a href="#top">Home</a><a href="./about.html">About</a><a href="./research.html">Research</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact us</a>
   </nav>
   <a class="bar__go" href="#top" data-book>Book Consultation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
   <button class="bar__menu" type="button" popovertarget="menu">Menu</button>
 </header>
 <nav class="menu" id="menu" popover aria-label="Menu">
   <button class="menu__close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
-  <a href="#top">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="./about.html">About</a><a href="./research.html">Research</a><a href="#contact">Contact</a>
+  <a href="#top">Home</a><a href="./about.html">About</a><a href="./research.html">Research</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact us</a>
   <a class="bar__go" href="#top" data-book>Book Consultation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
 </nav>
 
@@ -75,7 +76,7 @@
       <li><img src="./img/svc-planning.webp" width="560" height="560" alt="Three-storey house with two rounded dark frames" loading="lazy" decoding="async"><div><h3><span>01.</span> Architecture &amp; Planning</h3><p>Residential, commercial, institutional, master planning, space planning and building design.</p></div></li>
       <li><img src="./img/svc-interiors.webp" width="560" height="560" alt="Living room with orange leather sofas and a marble table" loading="lazy" decoding="async"><div><h3><span>02.</span> Interior Design</h3><p>Residential interiors, commercial interiors, space optimization and material selection.</p></div></li>
       <li><img src="./img/svc-technical.webp" width="560" height="560" alt="Floor plan with rooms, column grid and decks" loading="lazy" decoding="async"><div><h3><span>03.</span> Technical Consultancy</h3><p>Architectural working drawings, structural coordination, MEP coordination, BOQ and tender documentation.</p></div></li>
-      <li><img src="./img/svc-visual.webp" width="502" height="502" alt="Rendering of the Wave Gardens towers at dusk" loading="lazy" decoding="async"><div><h3><span>04.</span> 3D Visualization</h3><p>Exterior rendering, interior rendering, walkthroughs and presentation.</p></div></li>
+      <li><img src="./img/svc-visual.webp" width="502" height="502" alt="Rendering of the Mohali housing towers at dusk" loading="lazy" decoding="async"><div><h3><span>04.</span> 3D Visualization</h3><p>Exterior rendering, interior rendering, walkthroughs and presentation.</p></div></li>
       <li><img src="./img/svc-solar.webp" width="560" height="560" alt="House with planted pergolas shading its terraces" loading="lazy" decoding="async"><div><h3><span>05.</span> Solar Passive Architecture &amp; Sustainable Building Design</h3><p>Climate-responsive planning, natural light and ventilation, shading and energy-efficient building design.</p></div></li>
       <li><img src="./img/svc-site.webp" width="560" height="560" alt="A four-storey house under construction, in scaffolding" loading="lazy" decoding="async"><div><h3><span>06.</span> Project Management &amp; Execution</h3><p>Site coordination, quality monitoring, consultant coordination and project delivery.</p></div></li>
     </ol>
@@ -85,17 +86,18 @@
 <section class="projects" id="projects" data-nav="projects">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="projects__list"><a href="#mohali">Wave Gardens, Mohali</a><a href="#defence">Border police, Sikkim</a><a href="#houses">Houses, Delhi</a><a href="#prefab">Modular farmhouse</a><a href="#interiors">House in Pitampura</a></p>
   </div>
 </section>
+
+<div class="wrap kind" id="architecture"><p><span>1.</span> Architecture</p></div>
 
 <section class="mohali" id="mohali" data-nav="projects">
   <div class="wrap">
     <div class="head">
-      <h2>Wave Gardens, Mohali</h2>
-      <p>Group housing on twelve acres in Punjab. About 70 percent of the site stays open and green.</p>
+      <h2>Group housing, Mohali</h2>
+      <p>Twelve acres in Punjab. About 70 percent of the site stays open and green.</p>
     </div>
-    <figure class="pic mohali__lead"><a class="zoom" href="./img/mohali-day.webp" data-group="mohali"><img src="./img/mohali-day.webp" srcset="./img/mohali-day-s.webp 680w, ./img/mohali-day.webp 1366w" sizes="(min-width: 85rem) 1360px, 100vw" width="1366" height="496" alt="Wave Gardens towers by day, around the swimming pool and gardens" loading="lazy" decoding="async"></a></figure>
+    <figure class="pic mohali__lead"><a class="zoom" href="./img/mohali-day.webp" data-group="mohali"><img src="./img/mohali-day.webp" srcset="./img/mohali-day-s.webp 680w, ./img/mohali-day.webp 1366w" sizes="(min-width: 85rem) 1360px, 100vw" width="1366" height="496" alt="Group housing towers by day, around the swimming pool and gardens" loading="lazy" decoding="async"></a></figure>
     <div class="mohali__more">
       <figure class="pic"><a class="zoom" href="./img/mohali-dining.webp" data-group="mohali"><img src="./img/mohali-dining.webp" width="600" height="334" alt="Living and dining room with a stone table under pendant lights" loading="lazy" decoding="async"></a></figure>
       <figure class="pic"><a class="zoom" href="./img/mohali-kitchen.webp" data-group="mohali"><img src="./img/mohali-kitchen.webp" width="593" height="268" alt="Galley kitchen with cream cabinets and black stone counters" loading="lazy" decoding="async"></a></figure>
@@ -134,8 +136,6 @@
     <li style="--h:.74"><figure class="pic"><a class="zoom" href="./img/st-4.webp" data-group="houses"><img src="./img/st-4.webp" width="452" height="442" alt="House with a white stair tower, timber panel and planted roof terrace" loading="lazy" decoding="async"></a></figure></li>
     <li style="--h:.9"><figure class="pic"><a class="zoom" href="./img/st-site.webp" data-group="houses"><img src="./img/st-site.webp" width="296" height="559" alt="A four-storey house on site, still in scaffolding" loading="lazy" decoding="async"></a><figcaption>On site</figcaption></figure></li>
     <li style="--h:.8"><figure class="pic"><a class="zoom" href="./img/st-7.webp" data-group="houses"><img src="./img/st-7.webp" width="415" height="430" alt="Five-storey house at dusk with lit balconies and slatted timber" loading="lazy" decoding="async"></a></figure></li>
-    <li style="--h:.68"><figure class="pic"><a class="zoom" href="./img/st-2.webp" data-group="houses"><img src="./img/st-2.webp" width="353" height="354" alt="Dark corner building with a timber fin and patterned stone wall" loading="lazy" decoding="async"></a></figure></li>
-    <li style="--h:.78"><figure class="pic"><a class="zoom" href="./img/st-5.webp" data-group="houses"><img src="./img/st-5.webp" width="341" height="435" alt="House with a timber frame rising into a projecting roof" loading="lazy" decoding="async"></a></figure></li>
   </ul>
 </section>
 
@@ -157,10 +157,11 @@
   </div>
 </section>
 
-<section class="inside" id="interiors" data-nav="projects">
+<div class="wrap kind" id="interiors"><p><span>2.</span> Interior</p></div>
+
+<section class="inside" aria-label="Interior" data-nav="projects">
   <div class="wrap inside__grid">
     <div class="inside__text">
-      <h2>House in Pitampura</h2>
       <p>Built, furnished and photographed: a double-height living room, a backlit stone counter, light set into the ceilings.</p>
     </div>
     <figure class="pic i-a"><a class="zoom" href="./img/in-kitchen.webp" data-group="inside"><img src="./img/in-kitchen.webp" srcset="./img/in-kitchen-s.webp 680w, ./img/in-kitchen.webp 896w" sizes="(min-width: 60rem) 60vw, 100vw" width="896" height="554" alt="Kitchen with book-matched timber cabinets opening to the dining room" loading="lazy" decoding="async"></a></figure>
@@ -215,7 +216,7 @@
         <p>© 2026 Conceptual Design Group. All rights reserved.</p>
         <a href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
       </div>
-      <p class="foot__note">Wave Gardens is a Wave Estate project. Several of the house facades were drawn while at Rajan Wadhwa Estates and Architect. The photographs at the top and bottom of the page are representative.</p>
+      <p class="foot__note">The group housing in Mohali is a Wave Estate project. Several of the house facades were drawn while at Rajan Wadhwa Estates and Architect. The photographs at the top and bottom of the page are representative.</p>
     </div>
   </div>
 </footer>

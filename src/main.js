@@ -1,8 +1,11 @@
 // what every page shares; home.js holds the rest of the home page
 import { splash } from './splash.js';
+import { reveal } from './motion.js';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!calm) reveal();
 
 /* ---------- the menu marks the section under the bar ---------- */
 const places = $$('[data-nav]');
