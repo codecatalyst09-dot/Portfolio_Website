@@ -1,6 +1,6 @@
 // Scrolling brings the page in piece by piece: words rise, photographs open upwards. Each piece moves once.
 // Only what is still below the window at the start is hidden, so nothing already seen can blink out.
-const TEXT = '.work__text > *, .group__head > *, .group__text, .group__note, .farm__parts li, .pic figcaption, .approach p, .focus h2, .focus__list :is(h3, p), .vision :is(h2, p), .end:not(.end--mirror) .cta, .end--mirror .cta__text > *, .foot__top > *, .foot__word';
+const TEXT = '.work__text > *, .group__head > *, .group__note, .farm__parts li, .pic figcaption, .approach p, .focus h2, .focus__list :is(h3, p), .vision :is(h2, p), .end:not(.end--mirror) .cta, .end--mirror .cta__text > *, .foot__top > *, .foot__word';
 const PHOTO = '.pic .zoom, .focus__list img';
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const STEP = 70, MOST = 350; // ms between neighbours that arrive together, and the longest any of them waits

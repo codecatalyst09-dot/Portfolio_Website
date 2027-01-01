@@ -18,7 +18,7 @@ Upload the contents of `dist/` to any static host (Netlify, Vercel, Cloudflare P
 | Booking form | `src/home.js` |
 | The project categories, their galleries (Project Management & Execution is a name only), picture viewer | `src/projects.js` |
 | Scroll animations | `src/motion.js` |
-| Front video | `public/video/hero.mp4` and the phone-size `hero-s.mp4`: two walkthrough clips joined as a loop, slowed to two thirds of the original speed (20 frames a second, every real frame kept) |
+| Front video | `public/video/hero.mp4` and the phone-size `hero-s.mp4`: two walkthrough clips joined as a loop, slowed to half the original speed (30 frames a second, with one made in-between frame after each real one) |
 | Front still | `public/img/walk.webp` (and `walk-s.webp`), the first frame of that video, shown until it plays |
 | Pictures | `public/img/`, keep the file name to swap one. Names ending `-s` are the phone-size copies |
 

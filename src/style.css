@@ -92,18 +92,18 @@ h2 { font-size: var(--text-section); line-height: 1.12; max-width: 17ch; }
 @keyframes window { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 .hero__text { display: flex; flex-direction: column; justify-content: center; min-height: max(33.5rem, 100svh - var(--bar)); padding-block: 3.5rem var(--space-xl); }
 .hero__text::before { content: ""; width: 40px; height: 2px; margin-bottom: var(--space-lg); background: var(--color-accent); }
-.hero h1 { font-size: var(--text-hero); font-weight: 400; letter-spacing: -0.025em; line-height: 0.96; }
-.hero__lede { max-width: 21rem; margin-top: var(--space-md); font-size: clamp(1.125rem, 0.4vw + 1rem, 1.3125rem); line-height: 1.38; color: rgb(253 249 242 / 0.92); }
+.hero h1 { font-size: clamp(2.5rem, 3.6vw, 3.875rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1; }
+.hero__lede { max-width: 21rem; margin-top: var(--space-md); font-size: clamp(1.0625rem, 0.3vw + 0.9rem, 1.1875rem); line-height: 1.45; color: rgb(253 249 242 / 0.92); }
 .hero__acts { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }
-.hero .btn { gap: var(--space-md); border-color: var(--color-paper); background: var(--color-paper); color: var(--color-dark); font-size: 1.0625rem; font-weight: 500; }
+.hero .btn { gap: var(--space-md); border-color: var(--color-paper); background: var(--color-paper); color: var(--color-dark); min-height: 48px; font-size: 1rem; font-weight: 500; }
 .hero .btn:hover { background: var(--color-paper-3); color: var(--color-dark); }
 .hero .btn--line:not(:hover) { border-color: rgb(253 249 242 / 0.6); background: transparent; color: var(--color-dark-ink); }
 .hero .btn:focus-visible { outline-color: var(--color-dark-ink); }
 .hero .btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .hero__marks { display: flex; margin-top: 2rem; }
-.hero__marks li { display: grid; justify-items: center; gap: var(--space-xs); padding-inline: var(--space-lg); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.2; text-align: center; text-transform: uppercase; }
+.hero__marks li { display: grid; justify-items: center; gap: var(--space-xs); padding-inline: var(--space-lg); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.2; text-align: center; text-transform: uppercase; }
 .hero__marks li:first-child { padding-left: 0; } .hero__marks li + li { border-left: 1px solid rgb(253 249 242 / 0.25); }
-.hero__marks svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.hero__marks svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 
 /* photographs that change: the closing panel */
 .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; opacity: 0; }
@@ -241,6 +241,7 @@ html:has(.book:popover-open) { overflow: hidden; }
 .study p { max-width: 35em; margin-top: var(--space-xl); font-family: var(--font-display); font-size: clamp(1.25rem, 0.6vw + 0.95rem, 1.5rem); line-height: 1.45; }
 .study__photo { width: calc(100% + max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter))); max-width: none; height: 100%; min-height: 0; object-fit: cover; contain: size; }
 .approach__grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.approach--about { padding-bottom: var(--section-gap); } .vision h2 ~ h2 { margin-top: var(--space-xl); } .vision h2 ~ h2 + p { margin-top: var(--space-xl); } /* about.html: vision, then mission */
 .focus { padding-block: var(--section-gap); }
 .focus__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); margin-top: var(--space-2xl); }
 .focus__list img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; }
@@ -276,13 +277,11 @@ html:has(.book:popover-open) { overflow: hidden; }
 .cat__back svg { transform: scaleX(-1); } .cat__back:hover svg { transform: translateX(-4px) scaleX(-1); }
 .cat__head h2 { max-width: 16ch; margin-top: var(--space-lg); font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; }
 .cat__head h2:focus { outline: none; } /* focus is put here only so a screen reader starts at the name */
-.cat__head p { max-width: 34em; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; color: var(--soft); }
-.cat.is-open .cat__head :is(h2, p) { animation: rise 0.8s var(--ease-out) backwards; } .cat.is-open .cat__head p { animation-delay: 80ms; }
+.cat.is-open .cat__head h2 { animation: rise 0.8s var(--ease-out) backwards; }
 .group { padding-block: clamp(3.5rem, 6vw, 6rem); }
 .group__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md) var(--space-2xl); align-items: end; margin-bottom: var(--space-xl); }
 .group__head h3 { font-size: var(--text-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; }
-.group__head p, .group__text { font-size: var(--text-lead); line-height: 1.45; color: var(--soft); }
-.group__text { max-width: 34em; margin-bottom: var(--space-xl); }
+.group__head p { font-size: var(--text-lead); line-height: 1.45; color: var(--soft); }
 .group figcaption, .group__note { color: var(--soft); }
 .group__note { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--line); }
 /* gallery: each row fills the width at one height, because a picture grows by its own shape (--r) */
@@ -393,7 +392,7 @@ html:not(.js) .copy { display: none; }
 .view :focus-visible { outline-color: var(--color-dark-ink); }
 
 @media (max-width: 60rem) {
-  .approach__grid, .study__grid, .vision__grid { grid-template-columns: minmax(0, 1fr); }
+  .approach__grid, .study__grid, .vision__grid { grid-template-columns: minmax(0, 1fr); } .vision h2 ~ h2 + p { margin-top: 0; }
   .study__text { padding-block: var(--space-2xl); }
   .study__photo { width: calc(100% + 2 * var(--gutter)); height: auto; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 3 / 2; contain: none; }
   .focus__list { gap: var(--space-xl) var(--space-lg); }
