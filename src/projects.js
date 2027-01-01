@@ -17,8 +17,6 @@ const show = (cat) => {
     scrollTo({ top: cat ? 0 : listAt, behavior: 'instant' });
     if (!cat) return $(`.work[href="#${open.id}"]`).focus({ preventScroll: true });
     $('h2', cat).focus({ preventScroll: true });
-    const tab = $('.cat__tabs [aria-current]', cat);
-    tab.parentElement.scrollLeft = tab.offsetLeft - 20; // on a phone the row of names is wider than the screen
     if (!calm && !seen.has(cat)) reveal(cat);
     seen.add(cat);
   };
