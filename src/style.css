@@ -265,9 +265,24 @@ html:not(.js) .houses__nav { display: none; }
 .approach p { position: relative; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-lead); line-height: 1.7; color: var(--color-ink-2); text-wrap: wrap; }
 .approach p::before { content: ""; position: absolute; top: -1px; left: 0; width: 64px; height: 2px; background: var(--color-accent); }
 
-/* research.html: only a heading so far */
-.about { min-height: 60svh; padding-block: calc(var(--bar) + var(--space-3xl)) var(--section-gap); background: var(--color-paper-2); }
-.about h1 { max-width: 17ch; font-size: var(--text-section); line-height: 1.12; }
+/* research.html: a green opening with a photograph to the window's edge, six subjects with a photograph each, then the vision */
+.study { margin-top: var(--bar); background: var(--color-dark); color: var(--color-dark-ink); }
+.study__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2xl); }
+.study__text { padding-block: clamp(4rem, 7vw, 6.5rem); }
+.study h1 { font-size: clamp(2.5rem, 4.4vw, 4.5rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; }
+.study h1::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: var(--space-lg); background: var(--color-accent); }
+.study p { max-width: 35em; margin-top: var(--space-xl); font-family: var(--font-display); font-size: clamp(1.25rem, 0.6vw + 0.95rem, 1.5rem); line-height: 1.45; }
+.study__photo { width: calc(100% + max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter))); max-width: none; height: 100%; min-height: 0; object-fit: cover; contain: size; }
+.approach__grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.focus { padding-block: var(--section-gap); }
+.focus__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); margin-top: var(--space-2xl); }
+.focus__list img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; }
+.focus__list h3 { margin-top: var(--space-lg); font-size: var(--text-title); line-height: 1.25; }
+.focus__list h3 span { color: var(--color-action); }
+.focus__list p { max-width: 38em; margin-top: var(--space-sm); font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink-2); }
+.vision { padding-block: var(--section-gap); background: var(--color-paper-3); }
+.vision__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-lg) var(--space-2xl); }
+.vision p { max-width: 30em; font-family: var(--font-display); font-size: clamp(1.375rem, 1vw + 1rem, 2rem); line-height: 1.4; }
 
 /* services */
 .services { padding-block: var(--section-gap); }
@@ -350,7 +365,10 @@ html:not(.js) .copy { display: none; }
 .view :focus-visible { outline-color: var(--color-dark-ink); }
 
 @media (max-width: 60rem) {
-  .approach__grid { grid-template-columns: minmax(0, 1fr); }
+  .approach__grid, .study__grid, .vision__grid { grid-template-columns: minmax(0, 1fr); }
+  .study__text { padding-block: var(--space-2xl); }
+  .study__photo { width: calc(100% + 2 * var(--gutter)); height: auto; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 3 / 2; contain: none; }
+  .focus__list { gap: var(--space-xl) var(--space-lg); }
   .farm__front, .farm__plan, .head h2, .head p, .defence__lead, .defence__text, .houses__head h2, .inside__text, .i-a { grid-column: 1 / -1; }
   .farm__grid { gap: var(--space-xl) var(--gap-columns); }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -366,6 +384,7 @@ html:not(.js) .copy { display: none; }
   .intro__mark { top: 1rem; right: -3rem; width: 24rem; transform: none; } /* the sun stays above the long lines of the heading */
   .sheet .zoom { padding: var(--space-sm); }
   .services__list li { padding-block: var(--space-lg); }
+  .focus__list { grid-template-columns: minmax(0, 1fr); }
   .view[open] { grid-template-columns: minmax(0, 1fr); }
   .view__acts .btn { flex: 1; }
 }
