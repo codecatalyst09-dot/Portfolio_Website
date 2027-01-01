@@ -14,7 +14,7 @@ const markPlace = () => {
   const line = $('.bar').offsetHeight + 40; // a little under the bar, so a jump lands inside the section
   const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2; // the last section can be too short to reach the line
   const now = end ? places.at(-1) : places.findLast((el) => el.getBoundingClientRect().top <= line);
-  links.forEach((a) => (a.hash === `#${now?.dataset.nav}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  links.forEach((a) => ((a.hash === `#${now?.dataset.nav}` || a.pathname.endsWith(`/${now?.dataset.nav}.html`)) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 };
 const sizeBar = () => $('.bar').classList.toggle('is-top', scrollY < 24); // full width and solid at the very top, a small see-through bar below it
 addEventListener('scroll', sizeBar, { passive: true });

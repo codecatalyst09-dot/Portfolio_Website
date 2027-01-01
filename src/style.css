@@ -247,6 +247,10 @@ html:has(.book:popover-open) { overflow: hidden; }
 .defence__text { grid-column: 9 / -1; display: flex; flex-direction: column; gap: var(--space-lg); }
 .defence__text p { font-size: var(--text-lead); line-height: 1.4; color: var(--color-dark-ink-2); }
 .defence__text .pic { margin-top: auto; }
+.blocks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.blocks li:first-child { grid-column: 1 / -1; }
+.blocks img { aspect-ratio: 1280 / 450; object-fit: cover; object-position: 50% 0; } /* the building only; the viewer opens the full board */
+.blocks li:first-child img { aspect-ratio: 1280 / 498; } .blocks li:last-child img { object-position: 50% 50%; }
 .posts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
 .defence figcaption, .defence__note { color: var(--color-dark-ink-2); }
 .defence__note { grid-column: 1 / -1; padding-top: var(--space-md); border-top: 1px solid var(--color-dark-rule); }
@@ -286,8 +290,8 @@ html:not(.js) .houses__nav { display: none; }
 .intro { position: relative; isolation: isolate; overflow: clip; margin-top: var(--bar); padding-block: clamp(4rem, 8vw, 7.5rem) clamp(4.5rem, 9vw, 8.5rem); background: var(--color-dark); color: var(--color-dark-ink); }
 .intro__mark { --logo-sun: transparent; position: absolute; z-index: -1; top: 50%; right: max(-3rem, calc((100% - var(--container)) / 2 - 3rem)); width: clamp(34rem, 52vw, 50rem); height: auto; transform: translateY(-46%); fill: rgb(253 249 242 / 0.08); }
 .intro__sun { fill: var(--color-brand-sun); } /* redrawn: the traced one looks rough at this size */
-.intro h1 { max-width: 11ch; font-size: var(--text-hero); font-weight: 400; letter-spacing: -0.025em; line-height: 1; }
-.intro h1::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: var(--space-lg); background: var(--color-accent); }
+.intro :is(h1, h2) { max-width: 11ch; font-size: var(--text-hero); font-weight: 400; letter-spacing: -0.025em; line-height: 1; }
+.intro :is(h1, h2)::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: var(--space-lg); background: var(--color-accent); }
 .intro p { max-width: 35em; margin-top: var(--space-xl); font-family: var(--font-display); font-size: clamp(1.3125rem, 0.75vw + 1rem, 1.75rem); line-height: 1.42; }
 .approach { padding-block: var(--section-gap) var(--space-md); }
 .approach__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--space-2xl); }
@@ -298,8 +302,8 @@ html:not(.js) .houses__nav { display: none; }
 .study { margin-top: var(--bar); background: var(--color-dark); color: var(--color-dark-ink); }
 .study__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2xl); }
 .study__text { padding-block: clamp(4rem, 7vw, 6.5rem); }
-.study h1 { font-size: clamp(2.5rem, 4.4vw, 4.5rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; }
-.study h1::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: var(--space-lg); background: var(--color-accent); }
+.study :is(h1, h2) { font-size: clamp(2.5rem, 4.4vw, 4.5rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; }
+.study :is(h1, h2)::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: var(--space-lg); background: var(--color-accent); }
 .study p { max-width: 35em; margin-top: var(--space-xl); font-family: var(--font-display); font-size: clamp(1.25rem, 0.6vw + 0.95rem, 1.5rem); line-height: 1.45; }
 .study__photo { width: calc(100% + max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter))); max-width: none; height: 100%; min-height: 0; object-fit: cover; contain: size; }
 .approach__grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -309,6 +313,8 @@ html:not(.js) .houses__nav { display: none; }
 .focus__list h3 { margin-top: var(--space-lg); font-size: var(--text-title); line-height: 1.25; }
 .focus__list h3 span { color: var(--color-action); }
 .focus__list p { max-width: 38em; margin-top: var(--space-sm); font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink-2); }
+.hero ~ :is(.intro, .study) { margin-top: 0; } .hero ~ .study { margin-top: var(--section-gap); } /* on the front page they follow other sections, not the bar */
+.focus__credit { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
 .vision { padding-block: var(--section-gap); background: var(--color-paper-3); }
 .vision__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-lg) var(--space-2xl); }
 .vision p { max-width: 30em; font-family: var(--font-display); font-size: clamp(1.375rem, 1vw + 1rem, 2rem); line-height: 1.4; }
@@ -403,6 +409,7 @@ html:not(.js) .copy { display: none; }
   .farm__front, .farm__plan, .head h2, .head p, .defence__lead, .defence__text, .houses__head h2, .inside__text, .i-a { grid-column: 1 / -1; }
   .farm__grid { gap: var(--space-xl) var(--gap-columns); }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blocks { grid-template-columns: minmax(0, 1fr); }
   .mohali__more .pic { grid-column: span 6; }
   .services__list { grid-template-columns: minmax(0, 1fr); }
   .houses__head p { grid-column: 1 / span 8; }
