@@ -14,7 +14,7 @@ const markPlace = () => {
   const line = $('.bar').offsetHeight + 40; // a little under the bar, so a jump lands inside the section
   const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2; // the last section can be too short to reach the line
   const now = end ? places.at(-1) : places.findLast((el) => el.getBoundingClientRect().top <= line);
-  links.forEach((a) => ((a.hash === `#${now?.dataset.nav}` || a.pathname.endsWith(`/${now?.dataset.nav}.html`)) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  links.forEach((a) => (a.hash === `#${now?.dataset.nav}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 };
 const sizeBar = () => $('.bar').classList.toggle('is-top', scrollY < 24); // full width and solid at the very top, a small see-through bar below it
 addEventListener('scroll', sizeBar, { passive: true });
@@ -41,9 +41,26 @@ const next = () => {
     s.at = n;
   });
 };
+/* ---------- front page: the walkthrough plays round and round while it is on screen ---------- */
+const clip = $('.hero__clip');
+let clipReady = false, clipSeen = false, clipTimer;
+const runClip = () => {
+  if (!clip) return;
+  clearTimeout(clipTimer);
+  if (stopped || !clipReady || !clipSeen) return clip.pause();
+  clip.play().catch(() => { // the photo stays, and it tries again
+    if (stopped || !clipSeen) return;
+    clipTimer = setTimeout(() => { if (clip.error) clip.load(); runClip(); }, 3000);
+  });
+};
+if (clip) {
+  clip.addEventListener('playing', () => clip.classList.add('is-on'));
+  new IntersectionObserver(([e]) => { clipSeen = e.isIntersecting; runClip(); }).observe(clip);
+}
 const setPause = () => {
   document.documentElement.classList.toggle('shots-off', stopped);
   $$('.pause').forEach((b) => b.setAttribute('aria-label', stopped ? 'Play the photos' : 'Pause the photos'));
+  runClip();
 };
 $$('.pause').forEach((b) => b.addEventListener('click', () => { stopped = !stopped; setPause(); if (!stopped) sliders.filter((s) => s.near).forEach(loadShots); }));
 setPause();
@@ -57,7 +74,7 @@ if (document.readyState === 'complete') watchShots(); else addEventListener('loa
 /* ---------- opening screen, on the first arrival at the home page only: the logo, then its sun falls and splashes the page open (splash.js) ---------- */
 const loader = $('.loader');
 let begun = false;
-const begin = () => { if (begun) return; begun = true; loader?.remove(); setInterval(next, 2000); };
+const begin = () => { if (begun) return; begun = true; loader?.remove(); setInterval(next, 2000); clipReady = true; runClip(); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 if (calm || !loader || document.documentElement.classList.contains('is-back')) begin();
 else {
