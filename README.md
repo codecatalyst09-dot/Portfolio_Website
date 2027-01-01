@@ -1,6 +1,6 @@
 # Conceptual Design Group (CDG), portfolio site
 
-The portfolio of Sonu Kumar, architect in Delhi.
+The portfolio of Sonu Kr. Pandit, architect in Delhi.
 
     npm install
     npm run dev       # work on it, http://localhost:5173
